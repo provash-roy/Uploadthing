@@ -1,6 +1,7 @@
 "use client";
 
-import { UploadButton } from "@/utils/uploadthing";
+import "@uploadthing/react/styles.css";
+import { UploadButton, UploadDropzone } from "@/utils/uploadthing";
 import { useState } from "react";
 import Image from "next/image";
 
@@ -9,7 +10,8 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-24 gap-6">
-      <UploadButton
+      <UploadDropzone
+        className="bg-slate-800 ut-label:text-lg ut-allowed-content:ut-uploading:text-red-300"
         endpoint="imageUploader"
         onClientUploadComplete={(res) => {
           if (!res || res.length === 0) return;
